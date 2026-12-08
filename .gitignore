@@ -1,0 +1,10 @@
+# Compiled C++ binaries
+*.exe
+*.out
+*.o
+*.obj
+
+# VS Code & OS junk
+.vscode/
+.DS_Store
+Thumbs.db
