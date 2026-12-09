@@ -23,10 +23,13 @@ int main(){
 
     // NON unique but sorted
     multiset<int> ms;
+
     // unique but not sorted - O(1) Time MOst used in DSA   
+    // O(n) only when every elements goes to same index in linked list 
     unordered_set<int> os; // its again hashing in action
 
     // rest same as map 
 
+    
     return 0;
 }

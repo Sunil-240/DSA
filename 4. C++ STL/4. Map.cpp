@@ -33,8 +33,11 @@ int main(){
     multimap<string, int> m;
     
     // Unique keys but not sorted keys 
-    // but most used in DSA - O(1) Time 
+    // but most used in DSA - O(1) Time best and avg 
+    // O(n) only when every elements goes to same index in linked list 
     unordered_map<string, int> m; // Its Hashing in action
 
+    // unordered map can't have key as any data type only primitive 
+    // map can have key as any data type even vector, pair, other containers as well
     return 0;
 }
