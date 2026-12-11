@@ -4,7 +4,7 @@ using namespace std;
 // TC: O(n * 2^n) SC: O(n)
 void generatePowerSet(vector<int>& nums, vector<int>& ans, vector<vector<int>>& powerSet, int i){
     if(i == nums.size()){
-        powerSet.push_back({ans});
+        powerSet.push_back(ans);
         return;
     }
 
