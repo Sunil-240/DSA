@@ -20,8 +20,8 @@ int largestRectangleArea0(vector<int>& heights) {
     return maxArea;
 }
 
-// Optimal Approach 
-vector<int> nearestRightSmaller(vector<int>& heights){
+// Optimal Approach - TC: O(3n) = O(n) SC: O(4n) = O(n)
+vector<int> nearestRightSmaller(vector<int>& heights){ // O(n)
     int n = heights.size();
     vector<int> ans(n);
     stack<int> st;
@@ -37,7 +37,7 @@ vector<int> nearestRightSmaller(vector<int>& heights){
     return ans;
 }
 
-vector<int> nearestLeftSmaller(vector<int>& heights){
+vector<int> nearestLeftSmaller(vector<int>& heights){ // O(n)
     int n = heights.size();
     vector<int> ans(n);
     stack<int> st;
@@ -53,7 +53,7 @@ vector<int> nearestLeftSmaller(vector<int>& heights){
     return ans;
 }
 
-int largestRectangleArea1(vector<int>& heights) {
+int largestRectangleArea1(vector<int>& heights) { // O(n)
     int n = heights.size(), maxArea = 0;
     vector<int> right = nearestRightSmaller(heights);
     vector<int> left = nearestLeftSmaller(heights);
