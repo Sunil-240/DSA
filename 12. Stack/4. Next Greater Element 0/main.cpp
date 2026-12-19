@@ -2,7 +2,7 @@
 #include <stack>
 using namespace std;
 
-void print(auto v){
+void print(vector<int> v){
     for(int i : v){
         cout << i << " ";
     }
@@ -10,7 +10,7 @@ void print(auto v){
 }
 
 // TC: O(n) SC: O(n) 
-vector<int> nextGreaterElement(auto nums){
+vector<int> nextGreaterElement(vector<int> nums){
     int n = nums.size();
     vector<int> ans(n, 0);
     stack<int> st;
