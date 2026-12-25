@@ -1,24 +1,35 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void print(vector<int> v){
-    for(int i : v) cout << i << " ";
+void print(vector<vector<string>> v){
+    cout << "| ";
+    for(auto i : v){
+        for(auto j : i){
+            cout << j << " ";
+        }
+        cout << "| ";
+    }
     cout << endl;
 }
 
-vector<int> divisors(int n) {
-    vector<int> ans;
-    for(int i = 1; i * i < n; i++){
-        if(n % i == 0){
-            ans.push_back(i);
-            if(n != i) ans.push_back(n/i);
-        }
+vector<vector<string>> groupAnagrams(vector<string>& strs) {
+    vector<vector<string>> ans;
+    unordered_map<string, vector<string>> m;
+    int idx = 0;
+
+    for(string s : strs){
+        sort(s.begin(), s.end());
+        m[s].push_back(strs[idx++]);
     }
-    sort(ans.begin(), ans.end());
+
+    for(const auto& it : m){
+        ans.push_back(it.second);
+    }
     return ans;
 }
 
 int main(){
-    print(divisors(520));
+    vector<string> strs = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    print(groupAnagrams(strs));
     return 0;
 }
