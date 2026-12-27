@@ -8,7 +8,6 @@ void print(vector<int> nums){
     }
     cout << endl;
 }
-
 class Node{
 public:
     int data;
@@ -86,7 +85,7 @@ int sum(Node* root){ // O(n)
     return root->data + sum(root->left) + sum(root->right);
 }
 
-/***** MOST IMPORTANT ******/
+/****** MOST IMPORTANT ******/
 void levelOrder0(Node* root){ // O(n)
     queue<Node*> q;
     q.push(root);
@@ -149,7 +148,6 @@ vector<int> topView(Node* root){ // O(nlogn)
     }
     return result;
 }
-
 void kthLevel(Node* root, int k){ // O(n)
     if(root == NULL){
         return;
@@ -163,36 +161,50 @@ void kthLevel(Node* root, int k){ // O(n)
     kthLevel(root->left, k - 1);
     kthLevel(root->right, k - 1);
 }
+int sumTree(Node* root){ // O(n)
+    if(root == NULL){
+        return 0;
+    }
+
+    root->data += sumTree(root->left) + sumTree(root->right);
+    return root->data;
+}
 
 int main(){
     vector<int> preorderList = {1,2,-1,-1,3,4,-1,-1,5,-1,-1};
-    Node* root = buildTree(preorderList); 
-
-    cout << "Preorder  : ";
-    preorder(root); 
-    cout << endl;
+    Node* root = buildTree(preorderList);   
+    /*
+        cout << "Preorder  : ";
+        preorder(root); 
+        cout << endl;
+        
+        cout << "Inorder   : ";
+        inorder(root); 
+        cout << endl;
+        
+        cout << "Postorder : ";
+        postorder(root); 
+        cout << endl;
+        
+        cout << "Levelorder : ";
+        levelOrder0(root);
+        levelOrder1(root);
+        
+        cout << "Height : " << height(root) << endl;
+        cout << "Node Count : " << countNode(root) << endl;
+        cout << "Sum of Node : " << sum(root) << endl;
+        
+        cout << "Top View of Tree: ";
+        print(topView(root));
+        
+        cout << "Kth level: ";
+        kthLevel(root, 2);
+        cout << endl;
+        
+        cout << sumTree(root) << endl;
+        levelOrder1(root);
+    */
     
-    cout << "Inorder   : ";
-    inorder(root); 
-    cout << endl;
     
-    cout << "Postorder : ";
-    postorder(root); 
-    cout << endl;
-    
-    cout << "Levelorder : ";
-    levelOrder0(root);
-    levelOrder1(root);
-
-    cout << "Height : " << height(root) << endl;
-    cout << "Node Count : " << countNode(root) << endl;
-    cout << "Sum of Node : " << sum(root) << endl;
-
-    cout << "Top View of Tree: ";
-    print(topView(root));
-
-    cout << "Kth level: ";
-    kthLevel(root, 2);
-    cout << endl;
     return 0;
 }
