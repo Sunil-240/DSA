@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// TC: O(n) SC: O(n)
+// TC: O(n) SC: O(H) can be O(logn) or O(n) 
 void kthLevel(Node* root, int k){
     if(root == NULL){
         return;

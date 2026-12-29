@@ -12,7 +12,7 @@ int search(vector<int>& nums, int st, int end, int key){ // O(n)
     return -1;
 }
 
-// Linear Search - TC: O(n²) SC: O(n)
+// Linear Search - TC: O(n²) SC: O(H) can be O(logn) or O(n) 
 TreeNode* buildTree0(vector<int>& preorder, vector<int>& inorder, int &preIdx, int left, int right) {
     if(left > right){
         return NULL;
@@ -28,7 +28,7 @@ TreeNode* buildTree0(vector<int>& preorder, vector<int>& inorder, int &preIdx, i
     return root;
 }
 
-// Hashmap Approach - TC: O(n) SC: O(n)
+// Hashmap Approach - TC: O(n) SC: O(H) can be O(logn) or O(n) 
 TreeNode* buildTree1(vector<int>& preorder, int &preIdx, int left, int right) {
     if(left > right){
         return NULL;

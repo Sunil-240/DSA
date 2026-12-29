@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// TC: O(nlogn) SC: O(n)
+// TC: O(nlogn) SC: O(H) can be O(logn) or O(n) 
 vector<int> topView(Node* root){
     vector<int> result;
     map<int, Node*> mp;
