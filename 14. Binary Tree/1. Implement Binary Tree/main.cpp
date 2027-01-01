@@ -164,7 +164,6 @@ void kthLevel(TreeNode* root, int k){ // O(n)
     kthLevel(root->right, k - 1);
 }
 int sumTree(TreeNode* root){ // O(n)
-
     if(root == NULL){
         return 0;
     }
